@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { FeedbackButton } from '@/components/FeedbackButton'
 
 export const metadata: Metadata = {
   title: {
@@ -34,7 +35,29 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-full flex flex-col bg-zinc-900 text-zinc-100">{children}</body>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "name": "Cyber Frontline",
+              "url": "https://cyber-frontline.vercel.app",
+              "description": "Tracking state-sponsored cyber attacks, digital warfare operations, and cyber incident intelligence",
+              "publisher": {
+                "@type": "Organization",
+                "name": "Cyber Frontline",
+                "url": "https://cyber-frontline.vercel.app"
+              }
+            })
+          }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col bg-zinc-900 text-zinc-100">
+        {children}
+        <FeedbackButton siteName="Cyber Frontline" siteUrl="https://cyber-frontline.vercel.app" />
+      </body>
     </html>
   );
 }
