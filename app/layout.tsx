@@ -13,7 +13,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-full flex flex-col bg-gray-950 text-gray-100">{children}</body>
+      <body className="min-h-full flex flex-col bg-zinc-900 text-zinc-100">{children}</body>
     </html>
   );
 }

@@ -17,11 +17,11 @@ function getLastNMonths(n: number): string[] {
   return months
 }
 
-function getCellColor(count: number): string {
-  if (count === 0) return 'bg-gray-50'
-  if (count <= 2) return 'bg-orange-100'
-  if (count <= 5) return 'bg-orange-300'
-  return 'bg-red-500 text-white'
+function getCellClass(count: number): string {
+  if (count === 0) return 'bg-zinc-700/30'
+  if (count <= 2) return 'bg-cyan-900/50 border border-cyan-700/30 text-cyan-300'
+  if (count <= 5) return 'bg-cyan-600/40 border border-cyan-500/50 text-cyan-200'
+  return 'bg-cyan-400/60 border border-cyan-300/50 text-white'
 }
 
 export default function CSSHeatmap({ incidents }: Props) {
@@ -42,23 +42,23 @@ export default function CSSHeatmap({ incidents }: Props) {
   return (
     <div className="overflow-x-auto">
       <div className="min-w-max">
-        <div className="flex items-center mb-2">
-          <div className="w-36 text-xs text-gray-500 font-semibold">Attacker Country</div>
+        <div className="flex items-center mb-3">
+          <div className="w-36 text-xs text-zinc-500 font-mono font-semibold uppercase tracking-wider">Attacker</div>
           {months.map(m => (
-            <div key={m} className="w-16 text-center text-xs text-gray-500 font-mono">
+            <div key={m} className="w-16 text-center text-xs text-zinc-500 font-mono">
               {m.slice(5)}
             </div>
           ))}
         </div>
         {attackers.map(attacker => (
-          <div key={attacker} className="flex items-center mb-1">
-            <div className="w-36 text-sm text-gray-700 font-medium pr-2 truncate">{attacker}</div>
+          <div key={attacker} className="flex items-center mb-1.5">
+            <div className="w-36 text-sm text-zinc-300 font-medium pr-2 truncate font-mono">{attacker}</div>
             {months.map(m => {
               const count = countMap[attacker][m] ?? 0
               return (
                 <div
                   key={m}
-                  className={`w-16 h-10 flex items-center justify-center text-xs font-bold rounded mx-0.5 border border-gray-100 ${getCellColor(count)}`}
+                  className={`w-16 h-10 flex items-center justify-center text-xs font-bold rounded-lg mx-0.5 transition-colors ${getCellClass(count)}`}
                   title={`${attacker} → ${m}: ${count} incident${count !== 1 ? 's' : ''}`}
                 >
                   {count > 0 ? count : ''}
@@ -67,12 +67,12 @@ export default function CSSHeatmap({ incidents }: Props) {
             })}
           </div>
         ))}
-        <div className="flex items-center gap-4 mt-4 text-xs text-gray-500">
-          <span className="font-semibold">Legend:</span>
-          <span><span className="inline-block w-4 h-4 bg-gray-50 border border-gray-200 rounded"></span> 0</span>
-          <span><span className="inline-block w-4 h-4 bg-orange-100 rounded"></span> 1–2</span>
-          <span><span className="inline-block w-4 h-4 bg-orange-300 rounded"></span> 3–5</span>
-          <span><span className="inline-block w-4 h-4 bg-red-500 rounded"></span> 6+</span>
+        <div className="flex items-center gap-4 mt-5 text-xs text-zinc-500 font-mono">
+          <span className="font-semibold">LEGEND:</span>
+          <span className="flex items-center gap-1"><span className="inline-block w-4 h-4 bg-zinc-700/30 rounded"></span> 0</span>
+          <span className="flex items-center gap-1"><span className="inline-block w-4 h-4 bg-cyan-900/50 border border-cyan-700/30 rounded"></span> 1–2</span>
+          <span className="flex items-center gap-1"><span className="inline-block w-4 h-4 bg-cyan-600/40 border border-cyan-500/50 rounded"></span> 3–5</span>
+          <span className="flex items-center gap-1"><span className="inline-block w-4 h-4 bg-cyan-400/60 border border-cyan-300/50 rounded"></span> 6+</span>
         </div>
       </div>
     </div>
