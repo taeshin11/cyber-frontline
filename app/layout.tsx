@@ -1,6 +1,5 @@
-import type { Metadata } from "next";
-import "./globals.css";
-import { FeedbackButton } from '@/components/FeedbackButton'
+import type { Metadata } from 'next'
+import './globals.css'
 
 export const metadata: Metadata = {
   title: {
@@ -26,38 +25,33 @@ export const metadata: Metadata = {
   other: {
     'google-adsense-account': 'ca-pub-add-your-publisher-id-here',
   },
-};
+}
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              "name": "Cyber Frontline",
-              "url": "https://cyber-frontline.vercel.app",
-              "description": "Tracking state-sponsored cyber attacks, digital warfare operations, and cyber incident intelligence",
-              "publisher": {
-                "@type": "Organization",
-                "name": "Cyber Frontline",
-                "url": "https://cyber-frontline.vercel.app"
-              }
+              '@context': 'https://schema.org',
+              '@type': 'WebSite',
+              name: 'Cyber Frontline',
+              url: 'https://cyber-frontline.vercel.app',
+              description: 'Tracking state-sponsored cyber attacks, digital warfare operations, and cyber incident intelligence',
+              publisher: {
+                '@type': 'Organization',
+                name: 'Cyber Frontline',
+                url: 'https://cyber-frontline.vercel.app',
+              },
             })
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col bg-zinc-900 text-zinc-100">
+      <body>
         {children}
-        <FeedbackButton siteName="Cyber Frontline" siteUrl="https://cyber-frontline.vercel.app" />
       </body>
     </html>
-  );
+  )
 }
